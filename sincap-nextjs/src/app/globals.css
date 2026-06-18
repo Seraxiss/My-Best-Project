@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+/* Tailwind v4 class-based Dark Mode tanımlaması */
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-forest-dark: #0a1612;
+  --color-forest: #1a4d2e;
+  --color-forest-light: #2d7a4f;
+  --color-bark: #8b7355;
+  --color-moonlight: #f0e5cf;
+  --color-cream: #e8f4ea;
+  
+  --font-heading: 'Merriweather', serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+@layer base {
+  body {
+    @apply transition-colors duration-300;
+  }
+  
+  /* Light Mode (Eğer body'de "light" classı yoksa Dark Mode default, ama prompt Dark default istedi, 
+     ThemeContext'te tersine çevireceğiz. Default HTML dark olacak.) */
+  :root {
+    --bg-color: #f0e5cf; /* Moonlight cream for light mode */
+    --text-color: #0a1612; /* Forest dark for text */
+  }
+
+  /* Default Dark Mode (Kullanıcı National Geographic konseptini koyu istedi) */
+  html.dark {
+    --bg-color: #0a1612;
+    --text-color: #e8f4ea;
+  }
+
+  body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Base gradients from original design */
+.bg-gradient-1 { background: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), url('/images/random3.jpg') center/cover no-repeat; }
+.bg-gradient-2 { background: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), url('/images/griSincap.jpg') center/cover no-repeat; }
+.bg-gradient-3 { background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.5)), url('/images/uçanSincap.jpg') center/cover no-repeat; }
+.bg-gradient-4 { background: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.3)), url('/images/random1.jpg') center/cover no-repeat; }
+.bg-gradient-5 { background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.4)), url('/images/DoğaHarikası.jpg') center/cover no-repeat; }
+
+/* Glassmorphism Classes */
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+  transition: var(--transition);
+}
+
+.glass-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 25px 45px rgba(0,0,0,0.1);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+/* Animations that are hard to do purely with tailwind classes cleanly */
+@keyframes bounce-custom {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
+  40% { transform: translateY(-20px) translateX(-50%); }
+  60% { transform: translateY(-10px) translateX(-50%); }
+}
+
+.animate-bounce-custom {
+  animation: bounce-custom 2s infinite;
+}
+
+/* About Section Background */
+.bg-dots {
+  background: url('data:image/svg+xml;utf8,<svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="%232D5A27" fill-opacity="0.05"/></pattern></defs><rect width="100%" height="100%" fill="url(%23dots)"/></svg>');
+}
